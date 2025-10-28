@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: cipherstudio-backend
+    env: node
+    plan: free
+    region: oregon
+    buildCommand: npm install
+    startCommand: npm start
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 8080
+      # Set the following via Render Dashboard -> Environment, not in git
+      # - key: MONGODB_URI
+      #   sync: false
+      # - key: JWT_SECRET
+      #   sync: false
+      # - key: JWT_EXPIRES_IN
+      #   value: 7d
+      # - key: CORS_ORIGIN
+      #   value: https://your-vercel-domain.vercel.app
+
+
+
